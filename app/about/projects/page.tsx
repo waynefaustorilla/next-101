@@ -1,30 +1,34 @@
-import React from "react";
-import { API } from "@/http/api";
-import { type Repo } from "@/types/repo";
+import React, { useState } from "react";
+import { client } from "@/lib/supabase/server";
 
-const Page: React.FunctionComponent = async () => {
-  const { data: repos } = await API.get<Repo[]>("/repos");
+import * as Card from "@/components/ui/card";
+import * as Button from "@/components/ui/button";
+
+export default async function Page() {
+  const { data } = await client.from("projects").select();
 
   return (
-    <React.Fragment>
-      <h1 className="text-2xl font-bold">Projects</h1>
+    <div className="container py-8">
+      <h1 className="text-4xl font-bold mb-8 text-primary">Projects</h1>
 
-      <ul>
-        {
-          !repos ?
-            <span>No Data Found</span>
-            :
-            repos?.map(({ id, title, description, stargazers_count }) => (
-              <li key={id}>
-                <div>{title}</div>
-                <div>{description}</div>
-                <div>{stargazers_count}</div>
-              </li>
-            ))
-        }
-      </ul>
-    </React.Fragment>
+      <ProjectEditor onProjectAdded={handleProjectAdded} />
+
+      <div className="grid gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 mt-8">
+        <Card.Card>
+          <Card.CardHeader className="flex flex-row items-start justify-between gap-2">
+            <div>
+              <Card.CardTitle></Card.CardTitle>
+              <Card.CardDescription></Card.CardDescription>
+            </div>
+
+            <Button.Button variant="destructive" size="sm" className="ml-2" onClick={() => { }} aria-label="Delete project">Delete</Button.Button>
+          </Card.CardHeader>
+
+          <Card.CardContent>
+            <div className="text-sm text-muted-foreground">Created: NOW</div>
+          </Card.CardContent>
+        </Card.Card>
+      </div>
+    </div>
   );
-};
-
-export default Page;
+}

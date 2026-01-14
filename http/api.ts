@@ -10,7 +10,7 @@ if (!BASE_URL) {
 
 export const API = axios.create({
   baseURL: BASE_URL,
-  timeout: 3000,
+  timeout: 10_000,
 });
 
 API.interceptors.request.use((request: InternalAxiosRequestConfig) => {
